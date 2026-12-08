@@ -14,11 +14,11 @@ void ChartWidget::paintEvent(QPaintEvent* event) {
     QPainter painter(this);
     painter.setRenderHint(QPainter::Antialiasing);
 
-    painter.fillRect(rect(), QColor("#0F172A"));
+    painter.fillRect(rect(), QColor("#0B0C10"));
 
     const auto counts = services.getEventCountsByType();
     if (counts.empty()) {
-        painter.setPen(QColor("#94A3B8"));
+        painter.setPen(QColor("#8E92A4"));
         painter.drawText(rect(), Qt::AlignCenter, "No events to display.");
         return;
     }
@@ -35,7 +35,7 @@ void ChartWidget::paintEvent(QPaintEvent* event) {
     const int chartWidth = width() - leftMargin - rightMargin;
     const int chartHeight = height() - topMargin - bottomMargin;
 
-    painter.setPen(QColor("#F8FAFC"));
+    painter.setPen(QColor("#F5F5F7"));
     QFont titleFont = painter.font();
     titleFont.setPointSize(14);
     titleFont.setBold(true);
@@ -49,19 +49,19 @@ void ChartWidget::paintEvent(QPaintEvent* event) {
 
     for (int step = 0; step <= maxCount; ++step) {
         int gy = topMargin + chartHeight - static_cast<int>((static_cast<double>(step) / maxCount) * (chartHeight - 10));
-        painter.setPen(QPen(QColor("#1E293B"), 1));
+        painter.setPen(QPen(QColor("#161822"), 1));
         painter.drawLine(leftMargin, gy, leftMargin + chartWidth, gy);
-        painter.setPen(QColor("#64748B"));
+        painter.setPen(QColor("#8E92A4"));
         painter.drawText(8, gy - 9, leftMargin - 14, 18, Qt::AlignRight | Qt::AlignVCenter, QString::number(step));
     }
 
-    painter.setPen(QPen(QColor("#475569"), 2));
+    painter.setPen(QPen(QColor("#262938"), 2));
     painter.drawLine(leftMargin, topMargin, leftMargin, topMargin + chartHeight);
     painter.drawLine(leftMargin, topMargin + chartHeight, leftMargin + chartWidth, topMargin + chartHeight);
 
     const std::vector<QColor> palette = {
-        QColor("#38BDF8"), QColor("#34D399"), QColor("#FBBF24"),
-        QColor("#F87171"), QColor("#A78BFA"), QColor("#2DD4BF")
+        QColor("#F3E7C9"), QColor("#4F5BD5"), QColor("#E8799B"),
+        QColor("#F5C451"), QColor("#A78BFA"), QColor("#34D399")
     };
 
     const int n = static_cast<int>(counts.size());
