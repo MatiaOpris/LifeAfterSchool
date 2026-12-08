@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>UserWindowClass</class>
+ <widget class="QWidget" name="UserWindowClass">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>900</width>
+    <height>600</height>
+   </rect>
+  </property>
+  <property name="windowTitle">
+   <string>User Mode - Life After School</string>
+  </property>
+  <property name="styleSheet">
+   <string>
+    QWidget { background-color: #0F172A; color: #E2E8F0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 13px; }
+    QGroupBox { background-color: #1E293B; border: 1px solid #334155; border-radius: 10px; margin-top: 14px; padding: 14px 12px 12px 12px; font-weight: 600; color: #94A3B8; }
+    QGroupBox::title { subcontrol-origin: margin; subcontrol-position: top left; left: 14px; padding: 0 6px; color: #38BDF8; }
+    QFrame#spotlightCard { background-color: #0F172A; border: 1px solid #38BDF8; border-radius: 10px; padding: 10px; }
+    QLineEdit { background-color: #0F172A; color: #F8FAFC; border: 1px solid #334155; border-radius: 6px; padding: 7px 10px; }
+    QLineEdit:focus { border: 1px solid #38BDF8; }
+    QListWidget { background-color: #0F172A; color: #E2E8F0; border: 1px solid #334155; border-radius: 8px; padding: 4px; alternate-background-color: #162032; }
+    QListWidget::item { padding: 8px 10px; border-radius: 6px; margin: 2px 0; }
+    QListWidget::item:hover { background-color: #1E293B; }
+    QListWidget::item:selected { background-color: #0284C7; color: #FFFFFF; }
+    QPushButton { background-color: #334155; color: #F8FAFC; border: 1px solid #475569; border-radius: 7px; padding: 8px 14px; font-weight: 600; }
+    QPushButton:hover { background-color: #475569; }
+    QPushButton:disabled { background-color: #1E293B; color: #475569; border-color: #334155; }
+    QPushButton[variant="primary"] { background-color: #0284C7; border-color: #0369A1; color: #FFFFFF; }
+    QPushButton[variant="primary"]:hover { background-color: #0EA5E9; }
+    QPushButton[variant="danger"] { background-color: #BE123C; border-color: #9F1239; color: #FFFFFF; }
+    QPushButton[variant="danger"]:hover { background-color: #E11D48; }
+    QPushButton[variant="success"] { background-color: #059669; border-color: #047857; color: #FFFFFF; }
+    QPushButton[variant="success"]:hover { background-color: #10B981; }
+   </string>
+  </property>
+  <layout class="QVBoxLayout" name="mainLayout">
+   <property name="spacing"><number>14</number></property>
+   <property name="leftMargin"><number>18</number></property>
+   <property name="topMargin"><number>18</number></property>
+   <property name="rightMargin"><number>18</number></property>
+   <property name="bottomMargin"><number>18</number></property>
+   <item>
+    <widget class="QGroupBox" name="browseGroup">
+     <property name="title"><string>Discover Monthly Events</string></property>
+     <layout class="QVBoxLayout" name="browseLayout">
+      <property name="spacing"><number>10</number></property>
+      <item>
+       <layout class="QHBoxLayout" name="filterLayout">
+        <item><widget class="QLabel" name="monthLabel"><property name="text"><string>Month (0 = all, 1-12):</string></property></widget></item>
+        <item><widget class="QLineEdit" name="monthEdit"><property name="text"><string>0</string></property></widget></item>
+        <item><widget class="QPushButton" name="loadMonthButton"><property name="text"><string>Load Events</string></property><property name="variant" stdset="0"><string>primary</string></property></widget></item>
+       </layout>
+      </item>
+      <item>
+       <widget class="QFrame" name="spotlightCard">
+        <layout class="QVBoxLayout" name="spotlightLayout">
+         <item>
+          <widget class="QLabel" name="currentEventLabel">
+           <property name="minimumSize"><size><width>0</width><height>82</height></size></property>
+           <property name="text"><string>No event loaded.</string></property>
+           <property name="wordWrap"><bool>true</bool></property>
+           <property name="styleSheet"><string>color: #F8FAFC; font-size: 13px; line-height: 1.4;</string></property>
+          </widget>
+         </item>
+        </layout>
+       </widget>
+      </item>
+      <item>
+       <layout class="QHBoxLayout" name="browseButtonsLayout">
+        <item><widget class="QPushButton" name="nextEventButton"><property name="text"><string>Next Event →</string></property></widget></item>
+        <item><widget class="QPushButton" name="participateButton"><property name="text"><string>+ Participate (Add to List)</string></property><property name="variant" stdset="0"><string>success</string></property></widget></item>
+        <item><widget class="QPushButton" name="openLinkButton"><property name="text"><string>Open Event Link</string></property><property name="variant" stdset="0"><string>primary</string></property></widget></item>
+       </layout>
+      </item>
+     </layout>
+    </widget>
+   </item>
+   <item>
+    <widget class="QGroupBox" name="listGroup">
+     <property name="title"><string>My Event Schedule</string></property>
+     <layout class="QVBoxLayout" name="listLayout">
+      <property name="spacing"><number>10</number></property>
+      <item><widget class="QListWidget" name="userEventsWidget"><property name="alternatingRowColors"><bool>true</bool></property></widget></item>
+      <item>
+       <layout class="QHBoxLayout" name="listActionsLayout">
+        <item><widget class="QPushButton" name="removeEventButton"><property name="text"><string>Remove Selected</string></property><property name="variant" stdset="0"><string>danger</string></property></widget></item>
+        <item><widget class="QPushButton" name="undoButton"><property name="text"><string>Undo (Ctrl+Z)</string></property></widget></item>
+        <item><widget class="QPushButton" name="redoButton"><property name="text"><string>Redo (Ctrl+Y)</string></property></widget></item>
+        <item><widget class="QPushButton" name="openFileButton"><property name="text"><string>Open Exported File</string></property></widget></item>
+        <item><widget class="QPushButton" name="tableViewButton"><property name="text"><string>Open Table View</string></property><property name="variant" stdset="0"><string>primary</string></property></widget></item>
+        <item><widget class="QPushButton" name="closeButton"><property name="text"><string>Close</string></property></widget></item>
+       </layout>
+      </item>
+     </layout>
+    </widget>
+   </item>
+  </layout>
+ </widget>
+ <resources/>
+ <connections/>
+</ui>
