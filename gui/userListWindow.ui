@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>UserListWindowClass</class>
+ <widget class="QWidget" name="UserListWindowClass">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>840</width>
+    <height>460</height>
+   </rect>
+  </property>
+  <property name="windowTitle">
+   <string>My Event List (Table View) - Life After School</string>
+  </property>
+  <property name="styleSheet">
+   <string>
+    QWidget { background-color: #0F172A; color: #E2E8F0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 13px; }
+    QTableView { background-color: #0F172A; color: #E2E8F0; border: 1px solid #334155; border-radius: 8px; alternate-background-color: #162032; }
+    QTableView::item:selected { background-color: #0284C7; color: #FFFFFF; }
+    QHeaderView::section { background-color: #1E293B; color: #38BDF8; padding: 8px; border: none; border-bottom: 1px solid #334155; font-weight: 600; }
+    QPushButton { background-color: #334155; color: #F8FAFC; border: 1px solid #475569; border-radius: 7px; padding: 8px 14px; font-weight: 600; }
+    QPushButton:hover { background-color: #475569; }
+    QPushButton:disabled { background-color: #1E293B; color: #475569; border-color: #334155; }
+    QPushButton[variant="primary"] { background-color: #0284C7; border-color: #0369A1; color: #FFFFFF; }
+    QPushButton[variant="primary"]:hover { background-color: #0EA5E9; }
+   </string>
+  </property>
+  <layout class="QVBoxLayout" name="mainLayout">
+   <property name="spacing"><number>12</number></property>
+   <property name="leftMargin"><number>18</number></property>
+   <property name="topMargin"><number>18</number></property>
+   <property name="rightMargin"><number>18</number></property>
+   <property name="bottomMargin"><number>18</number></property>
+   <item>
+    <widget class="QLabel" name="headerLabel">
+     <property name="text"><string>Saved Events — Interactive Table View</string></property>
+     <property name="font"><font><pointsize>14</pointsize><bold>true</bold></font></property>
+    </widget>
+   </item>
+   <item>
+    <widget class="QTableView" name="tableView">
+     <property name="alternatingRowColors"><bool>true</bool></property>
+     <property name="showGrid"><bool>false</bool></property>
+    </widget>
+   </item>
+   <item>
+    <layout class="QHBoxLayout" name="buttonsLayout">
+     <item><widget class="QPushButton" name="undoButton"><property name="text"><string>Undo (Ctrl+Z)</string></property></widget></item>
+     <item><widget class="QPushButton" name="redoButton"><property name="text"><string>Redo (Ctrl+Y)</string></property></widget></item>
+     <item><widget class="QPushButton" name="refreshButton"><property name="text"><string>Refresh</string></property><property name="variant" stdset="0"><string>primary</string></property></widget></item>
+     <item><widget class="QPushButton" name="closeButton"><property name="text"><string>Close</string></property></widget></item>
+    </layout>
+   </item>
+  </layout>
+ </widget>
+ <resources/>
+ <connections/>
+</ui>
