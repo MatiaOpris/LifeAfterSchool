@@ -28,6 +28,7 @@ void AdminWindow::setupUI() {
     leftLayout->addWidget(filterEdit);
 
     eventsListWidget = new QListWidget(this);
+    eventsListWidget->setAlternatingRowColors(true);
     leftLayout->addWidget(eventsListWidget);
     mainLayout->addLayout(leftLayout, 3);
 
@@ -54,12 +55,15 @@ void AdminWindow::setupUI() {
     rightLayout->addLayout(formLayout);
 
     auto* crudLayout = new QHBoxLayout();
-    addButton = new QPushButton("Add", this);
-    deleteButton = new QPushButton("Delete", this);
+    addButton = new QPushButton("Add Event", this);
+    addButton->setProperty("variant", "success");
     updateButton = new QPushButton("Update", this);
+    updateButton->setProperty("variant", "primary");
+    deleteButton = new QPushButton("Delete", this);
+    deleteButton->setProperty("variant", "danger");
     crudLayout->addWidget(addButton);
-    crudLayout->addWidget(deleteButton);
     crudLayout->addWidget(updateButton);
+    crudLayout->addWidget(deleteButton);
     rightLayout->addLayout(crudLayout);
 
     auto* undoRedoLayout = new QHBoxLayout();

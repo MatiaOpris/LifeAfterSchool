@@ -15,11 +15,11 @@ void ChartWidget::paintEvent(QPaintEvent* event) {
     QPainter painter(this);
     painter.setRenderHint(QPainter::Antialiasing);
 
-    painter.fillRect(rect(), QColor("#1E1E1E"));
+    painter.fillRect(rect(), QColor("#0B0C10"));
 
     const auto counts = services.getEventCountsByType();
     if (counts.empty()) {
-        painter.setPen(Qt::white);
+        painter.setPen(QColor("#8E92A4"));
         painter.drawText(rect(), Qt::AlignCenter, "No events to display.");
         return;
     }
@@ -29,33 +29,41 @@ void ChartWidget::paintEvent(QPaintEvent* event) {
         maxCount = std::max(maxCount, count);
     }
 
-    const int leftMargin = 50;
+    const int leftMargin = 54;
     const int rightMargin = 30;
-    const int topMargin = 45;
-    const int bottomMargin = 60;
+    const int topMargin = 50;
+    const int bottomMargin = 62;
     const int chartWidth = width() - leftMargin - rightMargin;
     const int chartHeight = height() - topMargin - bottomMargin;
 
-    painter.setPen(Qt::white);
+    painter.setPen(QColor("#F5F5F7"));
     QFont titleFont = painter.font();
-    titleFont.setPointSize(13);
+    titleFont.setPointSize(14);
     titleFont.setBold(true);
     painter.setFont(titleFont);
-    painter.drawText(0, 10, width(), 28, Qt::AlignCenter, "Events Distribution by Type");
+    painter.drawText(0, 12, width(), 28, Qt::AlignCenter, "Events Distribution by Category");
 
     QFont labelFont = painter.font();
     labelFont.setPointSize(9);
     labelFont.setBold(false);
     painter.setFont(labelFont);
 
+    for (int step = 0; step <= maxCount; ++step) {
+        int gy = topMargin + chartHeight - static_cast<int>((static_cast<double>(step) / maxCount) * (chartHeight - 10));
+        painter.setPen(QPen(QColor("#161822"), 1));
+        painter.drawLine(leftMargin, gy, leftMargin + chartWidth, gy);
+        painter.setPen(QColor("#8E92A4"));
+        painter.drawText(8, gy - 9, leftMargin - 14, 18, Qt::AlignRight | Qt::AlignVCenter, QString::number(step));
+    }
+
     // Axes
-    painter.setPen(QPen(QColor("#CCCCCC"), 2));
+    painter.setPen(QPen(QColor("#262938"), 2));
     painter.drawLine(leftMargin, topMargin, leftMargin, topMargin + chartHeight);
     painter.drawLine(leftMargin, topMargin + chartHeight, leftMargin + chartWidth, topMargin + chartHeight);
 
     const std::vector<QColor> palette = {
-        QColor("#4FC3F7"), QColor("#81C784"), QColor("#FFB74D"),
-        QColor("#E57373"), QColor("#BA68C8"), QColor("#4DB6AC")
+        QColor("#F3E7C9"), QColor("#4F5BD5"), QColor("#E8799B"),
+        QColor("#F5C451"), QColor("#A78BFA"), QColor("#34D399")
     };
 
     const int n = static_cast<int>(counts.size());

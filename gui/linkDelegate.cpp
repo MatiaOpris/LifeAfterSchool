@@ -16,12 +16,12 @@ void LinkButtonDelegate::paint(QPainter* painter, const QStyleOptionViewItem& op
     }
 
     QRect btnRect = option.rect.adjusted(6, 4, -6, -4);
-    QColor bg = (option.state & QStyle::State_MouseOver) ? QColor("#0EA5E9") : QColor("#0284C7");
+    QColor bg = (option.state & QStyle::State_MouseOver) ? QColor("#FAF0D7") : QColor("#F3E7C9");
     painter->setBrush(bg);
     painter->setPen(Qt::NoPen);
-    painter->drawRoundedRect(btnRect, 6, 6);
+    painter->drawRoundedRect(btnRect, 8, 8);
 
-    painter->setPen(Qt::white);
+    painter->setPen(QColor("#0B0C10"));
     QFont font = painter->font();
     font.setBold(true);
     painter->setFont(font);

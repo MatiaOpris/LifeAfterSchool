@@ -26,12 +26,15 @@ void UserListWindow::setupUI() {
     tableView->setItemDelegateForColumn(5, linkDelegate);
     tableView->horizontalHeader()->setSectionResizeMode(QHeaderView::Stretch);
     tableView->setSelectionBehavior(QAbstractItemView::SelectRows);
+    tableView->setAlternatingRowColors(true);
+    tableView->setShowGrid(false);
     mainLayout->addWidget(tableView);
 
     auto* buttonsLayout = new QHBoxLayout();
     undoButton = new QPushButton("Undo (Ctrl+Z)", this);
     redoButton = new QPushButton("Redo (Ctrl+Y)", this);
     refreshButton = new QPushButton("Refresh", this);
+    refreshButton->setProperty("variant", "primary");
     closeButton = new QPushButton("Close", this);
 
     buttonsLayout->addWidget(undoButton);

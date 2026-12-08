@@ -30,19 +30,26 @@ void UserWindow::setupUI() {
     filterLayout->addWidget(new QLabel("Month (0 = all, 1-12):", this));
     monthEdit = new QLineEdit("0", this);
     loadMonthButton = new QPushButton("Load Events", this);
+    loadMonthButton->setProperty("variant", "primary");
     filterLayout->addWidget(monthEdit);
     filterLayout->addWidget(loadMonthButton);
     browseLayout->addLayout(filterLayout);
 
+    auto* spotlightCard = new QFrame(this);
+    spotlightCard->setObjectName("spotlightCard");
+    auto* spotlightLayout = new QVBoxLayout(spotlightCard);
     currentEventLabel = new QLabel("No event loaded.", this);
     currentEventLabel->setWordWrap(true);
-    currentEventLabel->setMinimumHeight(60);
-    browseLayout->addWidget(currentEventLabel);
+    currentEventLabel->setMinimumHeight(82);
+    spotlightLayout->addWidget(currentEventLabel);
+    browseLayout->addWidget(spotlightCard);
 
     auto* browseButtonsLayout = new QHBoxLayout();
-    nextEventButton = new QPushButton("Next Event", this);
-    participateButton = new QPushButton("Participate (Add to My List)", this);
-    openLinkButton = new QPushButton("Open Link", this);
+    nextEventButton = new QPushButton("Next Event →", this);
+    participateButton = new QPushButton("+ Participate (Add to List)", this);
+    participateButton->setProperty("variant", "success");
+    openLinkButton = new QPushButton("Open Event Link", this);
+    openLinkButton->setProperty("variant", "primary");
     browseButtonsLayout->addWidget(nextEventButton);
     browseButtonsLayout->addWidget(participateButton);
     browseButtonsLayout->addWidget(openLinkButton);
@@ -51,18 +58,21 @@ void UserWindow::setupUI() {
     mainLayout->addWidget(browseGroup);
 
     // Bottom: personal list + undo/redo + file/table view
-    auto* listGroup = new QGroupBox("My Event List", this);
+    auto* listGroup = new QGroupBox("My Event Schedule", this);
     auto* listLayout = new QVBoxLayout(listGroup);
 
     userEventsWidget = new QListWidget(this);
+    userEventsWidget->setAlternatingRowColors(true);
     listLayout->addWidget(userEventsWidget);
 
     auto* listActionsLayout = new QHBoxLayout();
     removeEventButton = new QPushButton("Remove Selected", this);
+    removeEventButton->setProperty("variant", "danger");
     undoButton = new QPushButton("Undo (Ctrl+Z)", this);
     redoButton = new QPushButton("Redo (Ctrl+Y)", this);
     openFileButton = new QPushButton("Open Exported File", this);
     tableViewButton = new QPushButton("Open Table View", this);
+    tableViewButton->setProperty("variant", "primary");
     closeButton = new QPushButton("Close", this);
 
     listActionsLayout->addWidget(removeEventButton);
