@@ -1,0 +1,10 @@
+Concert,Rock music festival,2026-11-15,19:00,5000,https://www.livenation.com/rockfest
+Conference,Tech developers summit,2026-11-20,09:00,300,https://www.techconf.com/summit2026
+Workshop,Python programming basics,2026-11-10,14:00,25,https://realpython.com/workshops
+Exhibition,Modern art showcase,2026-11-25,10:00,200,https://www.moma.org/exhibitions
+Seminar,Digital marketing trends,2026-12-05,13:30,51,https://www.marketingprofs.com/seminars
+Sports,Basketball championship,2026-11-18,20:00,10000,https://www.nba.com/schedule
+Theater,Hamlet performance,2026-12-12,18:30,150,https://www.shakespearesglobe.com/hamlet
+Meetup,Local entrepreneurs network,2026-11-22,17:00,30,https://www.meetup.com/startup-network
+Charity,Annual fundraising gala,2026-12-15,19:30,250,https://www.charitywater.org/events
+Webinar,AI in healthcare,2026-11-30,15:00,500,https://www.healthcareitnews.com/webinars
