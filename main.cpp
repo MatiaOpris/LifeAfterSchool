@@ -10,6 +10,9 @@ const char* kAppStyleSheet = R"(
         font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
         font-size: 13px;
     }
+    QLabel {
+        background-color: transparent;
+    }
     QGroupBox {
         background-color: #161822;
         border: 1px solid #262938;
